@@ -105,6 +105,7 @@ export default function ConfirmationForm({
                   name={`attending-${guest.id}`}
                   required
                   checked={a.attending === false}
+                  onChange={() => update(guest.id, { attending: false, songId: null })}
                 />
                 {content.step1.attendingNo}
               </label>
