@@ -14,6 +14,8 @@ const dateValue = SITE.weddingDate.display;
 const venueValue = SITE.venue.nameUnknown
   ? `${SITE.venue.city} — lieu à confirmer`
   : `${SITE.venue.name}, ${SITE.venue.address ?? SITE.venue.city}`;
+const destination = `${SITE.venue.name}, ${SITE.venue.address ?? SITE.venue.city}`;
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
 
 /** Génère un placeholder SVG avec un libellé explicite (même principe que ourStory). */
 function placeholder(label: string, fill: string): string {
@@ -66,6 +68,11 @@ export const DETAILS: DetailsContent = {
       'À RÉDIGER — Expliquez ici comment se rendre sur place (voiture, train, parking) et où dormir à proximité.',
       'Nous vous conseillons de réserver votre hébergement à l’avance.',
     ],
+    directions: {
+      label: 'Itinéraire',
+      newTabHint: '(ouvre Google Maps dans un nouvel onglet)',
+      href: directionsUrl,
+    },
     photos: [
       {
         id: 'travel-1',
