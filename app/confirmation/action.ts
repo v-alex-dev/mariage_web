@@ -23,14 +23,17 @@ export type ConfirmGroupInput = z.infer<typeof confirmGroupSchema>;
 export type ConfirmGroupState =
   | { status: 'idle' }
   | { status: 'error'; message: string }
-  | { status: 'success' };
+  | { status: 'success'; anyAttending: boolean };
 
 export async function confirmGroup(
   _prev: ConfirmGroupState,
   input: ConfirmGroupInput
 ): Promise<ConfirmGroupState> {
   const parsed = confirmGroupSchema.safeParse(input);
-  if (!parsed.success) return { status: 'error', message: 'Données invalides.' };
+  if (!parsed.success) {
+    const custom = parsed.error.issues.find((issue) => issue.code === 'custom');
+    return { status: 'error', message: custom?.message ?? 'Données invalides.' };
+  }
 
   const { token, guests } = parsed.data;
 
@@ -62,7 +65,7 @@ export async function confirmGroup(
         })
       )
     );
-    return { status: 'success' };
+    return { status: 'success', anyAttending: guests.some((g) => g.attending) };
   } catch (error) {
     console.error('[confirmGroup] Erreur Prisma:', error);
     return { status: 'error', message: 'Une erreur est survenue. Merci de réessayer.' };
