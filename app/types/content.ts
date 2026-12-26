@@ -192,9 +192,14 @@ export interface DetailsContent {
   intro: string[];
   practicalInfo: DetailsPracticalInfo[];
   travelStay: {
-    /** Titre de section, ex: "Travel & Stay" (gardé en anglais) */
     title: string;
     paragraphs: string[];
+    directions: {
+      label: string;
+      /** Indication lue par les lecteurs d'écran */
+      newTabHint: string;
+      href: string;
+    };
     photos: DetailsPhoto[];
   };
   /** Une chaîne vide = saut de ligne (même convention que ourStory) */
