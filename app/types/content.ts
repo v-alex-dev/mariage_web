@@ -224,5 +224,6 @@ export interface ConfirmationContent {
   };
   success: {
     attending: string;
+    declined: string;
   };
 }

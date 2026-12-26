@@ -21,5 +21,6 @@ export const CONFIRMATION: ConfirmationContent = {
   success: {
     attending:
       'Merci ! Votre présence est confirmée et votre choix musical a bien été enregistré. Nous avons hâte de célébrer ce jour avec vous ✦',
+    declined: 'Merci pour votre réponse. Vous allez nous manquer !',
   },
 };
