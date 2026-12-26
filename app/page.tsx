@@ -11,7 +11,7 @@ export default function HomePage() {
       >
         {/* Placeholder image hero */}
         <div
-          className="absolute inset-0 bg-[#b8bfb0]"
+          className="absolute inset-0 bg-[var(--home-hero-photo-bg)]"
           aria-hidden="true"
           style={{
             backgroundImage: `

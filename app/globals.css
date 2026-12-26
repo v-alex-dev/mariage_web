@@ -10,12 +10,14 @@
   --home-hero-bg: #e8e4dc;
   --home-grid-bg: #f5f2ed;
   --our-story-bg: #faf8f5;
-  --details-hero-bg: #3d4035;
-  --details-card-bg: #8b8468;
   --confirmation-bg: #faf8f5;
   --navbar-bg: #faf8f5;
   --footer-bg: #3d4035;
   --card-bg: #f0ece4;
+  --home-hero-photo-bg: #b8bfb0;
+  --home-tile-story-bg: #c8c4b8;
+  --home-tile-details-bg: #3d4035;
+  --home-tile-travel-bg: #6b7c6b;
 
   /* === TEXTES === */
   --text-primary: #1a1a1a;

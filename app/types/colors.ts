@@ -22,8 +22,6 @@ export type CssColorVar =
   | '--home-hero-bg'
   | '--home-grid-bg'
   | '--our-story-bg'
-  | '--details-hero-bg'
-  | '--details-card-bg'
   | '--confirmation-bg'
   | '--card-bg'
   | '--navbar-bg'
@@ -36,7 +34,11 @@ export type CssColorVar =
   | '--accent-hover'
   | '--button-bg'
   | '--button-text'
-  | '--button-border';
+  | '--button-border'
+  | '--home-hero-photo-bg'
+  | '--home-tile-story-bg'
+  | '--home-tile-details-bg'
+  | '--home-tile-travel-bg';
 
 export interface ExportPayload {
   meta: {
