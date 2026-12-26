@@ -9,7 +9,7 @@ export default function LoginForm() {
   const [state, formAction, isPending] = useActionState(login, initialState);
 
   return (
-    <main className="login-page">
+    <div className="login-page">
       <form action={formAction} className="login-page__form">
         <h1 className="login-page__title">Espace privé</h1>
 
@@ -37,6 +37,6 @@ export default function LoginForm() {
           {isPending ? 'Connexion…' : 'Se connecter'}
         </button>
       </form>
-    </main>
+    </div>
   );
 }

@@ -20,28 +20,28 @@ export const SITE: SiteContent = {
   },
 
   weddingDate: {
-    // TODO: remplacer par la date exacte dès qu'elle est confirmée
-    display: 'Un jour, Mai 2027',
-    // Date provisoire (1er mai) — à corriger dès que le jour est connu.
-    // Nécessaire pour le JSON-LD / sitemap qui exigent une date ISO valide.
-    iso: '2027-05-01',
-    dayUnknown: true,
+    display: '8 mai 2027',
+    iso: '2027-05-08',
+    dayUnknown: false,
   },
 
   venue: {
-    // TODO: remplacer par le vrai lieu dès qu'il est confirmé
-    name: 'À définir',
-    city: 'Belgique',
-    country: 'Belgique',
-    nameUnknown: true,
+    name: "Ferme d'ecavée",
+    street: 'Rue haute 1',
+    postalCode: '7760',
+    city: 'Molenbaix (Celles)',
+    country: 'BE',
+    address: 'Rue haute 1, 7760 Molenbaix (Celles)',
+    phone: '+32 69 77 73 15',
+    email: 'info@fermedecavee.be',
+    nameUnknown: false,
   },
 
   seo: {
     defaultTitle: 'Sophie & Nathan',
     titleTemplate: '%s | Sophie & Nathan',
     description:
-      'Rejoignez Sophie & Nathan pour la célébration de leur mariage en Belgique, mai 2027.',
-    // TODO: remplacer par le vrai domaine une fois connu
+      "Rejoignez Sophie & Nathan pour la célébration de leur mariage le 8 mai 2027 à la Ferme d'ecavée, à Molenbaix.",
     canonicalUrl: 'https://sophie-nathan.be',
   },
 };

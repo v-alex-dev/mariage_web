@@ -5,8 +5,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function NewGroupPage() {
   return (
-    <main className="dashboard-page">
+    <div className="dashboard-page">
       <NewGroupForm />
-    </main>
+    </div>
   );
 }

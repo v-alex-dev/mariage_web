@@ -13,9 +13,9 @@ export const HOME: HomeContent = {
   hero: {
     eyebrow: 'S & N',
     title: SITE.coupleNames.full,
-    dateLine: 'Un jour en mai',
-    locationLine: 'En Belgique',
-    invitation: 'Avec amour et gratitude, nous vous invitons à partager la joie de notre mariage.',
+    dateLine: SITE.weddingDate.display,
+    locationLine: `${SITE.venue.name} · ${SITE.venue.city}`,
+    invitation: '...',
   },
 
   // Les `label` restent en anglais (titres de navigation, choix de style),

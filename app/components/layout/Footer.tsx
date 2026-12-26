@@ -43,9 +43,7 @@ export default function Footer() {
           className="m-0 text-[0.7rem] uppercase tracking-[0.12em] opacity-50"
           style={{ fontFamily: 'var(--font-sans)' }}
         >
-          {SITE.venue.nameUnknown
-            ? `dans un lieu en ${SITE.venue.city}`
-            : `${SITE.venue.name}, ${SITE.venue.city}`}
+          {SITE.venue.name}, {SITE.venue.city}
         </p>
 
         {/* Nav */}

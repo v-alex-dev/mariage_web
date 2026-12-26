@@ -19,14 +19,14 @@
 
   /* === TEXTES === */
   --text-primary: #1a1a1a;
-  --text-secondary: #6b6560;
+  --text-secondary: #2e1905;
   --text-on-dark: #faf8f5;
   --text-on-card: #faf8f5;
 
   /* === ACCENTS & BOUTONS === */
-  --accent-primary: #8b8468;
-  --accent-hover: #6b6550;
-  --button-bg: #8b8468;
+  --accent-primary: #1d1b15;
+  --accent-hover: #555040;
+  --button-bg: #837c62;
   --button-text: #faf8f5;
   --button-border: #8b8468;
 
@@ -671,7 +671,7 @@ img {
   font-family: var(--font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: #888;
+  color: var(--text-secondary);
   font-weight: 400;
 }
 
@@ -992,7 +992,7 @@ img {
   position: relative;
   z-index: 10;
   font-family: var(--font-serif);
-  color: #fff;
+  color: var(--text-on-dark);
   font-weight: 300;
   font-size: clamp(2.25rem, 8vw, 4.75rem);
   letter-spacing: 0.18em;
@@ -1389,4 +1389,205 @@ img {
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 4px;
   padding: 10px 12px;
+}
+
+/* ============================================================
+   DASHBOARD — Consultation (app/dashboard/page.tsx)
+   ============================================================ */
+
+.dashboard-page {
+  background-color: var(--our-story-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  max-width: none; /* le fond occupe toute la largeur, le contenu est limité ci-dessous */
+}
+
+.dashboard-page > * {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── En-tête ── */
+.dashboard-page__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* .customizer-btn est width:100% par défaut : on le neutralise ici */
+.dashboard-page__header-actions .customizer-btn,
+.dashboard-page__table .customizer-btn {
+  width: auto;
+  white-space: nowrap;
+}
+
+/* ── Stats ── */
+.dashboard-page__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.dashboard-page__stat {
+  background-color: var(--card-bg);
+  border-radius: 4px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  border-top: 2px solid var(--accent-primary);
+}
+
+.dashboard-page__stat-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.dashboard-page__stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ── Titres de section ── */
+.dashboard-page__section-title {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ── Chansons demandées ── */
+.dashboard-page__song-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dashboard-page__song-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--card-bg);
+  border-radius: 2px;
+  padding: 0.75rem 1.1rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.dashboard-page__song-list strong {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--button-text);
+  background-color: var(--accent-primary);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  flex-shrink: 0;
+}
+
+/* ── Table (scroll horizontal sur mobile) ── */
+.dashboard-page__table-wrap {
+  overflow-x: auto;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: var(--card-bg);
+}
+
+.dashboard-page__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+
+.dashboard-page__table th {
+  text-align: left;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-page__table td {
+  padding: 0.8rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Séparation visuelle entre deux groupes */
+.dashboard-page__row--first td {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-page__group-cell {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  background-color: rgba(0, 0, 0, 0.025);
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ── Badges de présence ── */
+.dashboard-page__badge {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.dashboard-page__badge--yes {
+  background-color: #dfe8d6;
+  color: #3b5a2a;
+}
+
+.dashboard-page__badge--no {
+  background-color: #f1dcd9;
+  color: #8a2f27;
+}
+
+.dashboard-page__badge--pending {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--text-secondary);
+}
+
+/* ── Mobile ── */
+@media (max-width: 560px) {
+  .dashboard-page__stats {
+    gap: 0.5rem;
+  }
+  .dashboard-page__stat {
+    padding: 1rem 0.5rem;
+  }
+  .dashboard-page__stat-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+  }
+  .dashboard-page__header-actions {
+    width: 100%;
+  }
 }

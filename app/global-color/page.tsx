@@ -41,16 +41,16 @@ export default function GlobalColorPage() {
 
   if (isProd) {
     return (
-      <main className="flex min-h-screen items-center justify-center p-8 text-center">
+      <div className="flex min-h-screen items-center justify-center p-8 text-center">
         <p className="font-sans text-sm text-[var(--text-secondary)]">
           Cette page n&apos;est disponible qu&apos;en environnement de développement.
         </p>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="global-color-page">
+    <div className="global-color-page">
       {/* ── En-tête ── */}
       <header className="global-color-page__header">
         <span className="global-color-page__monogram">{COUPLE_NAME}</span>
@@ -117,6 +117,6 @@ export default function GlobalColorPage() {
       <button onClick={() => window.print()} className="global-color-page__print-btn" type="button">
         Imprimer cette page
       </button>
-    </main>
+    </div>
   );
 }

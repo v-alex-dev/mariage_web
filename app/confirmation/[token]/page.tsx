@@ -22,11 +22,11 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
   const songs = await prisma.song.findMany({ orderBy: { title: 'asc' } });
 
   return (
-    <main
+    <div
       style={{ backgroundColor: 'var(--confirmation-bg)', width: '100%', minHeight: '100vh' }}
       className="flex justify-center px-6 py-32"
     >
       <ConfirmationForm token={token} group={group} songs={songs} content={CONFIRMATION} />
-    </main>
+    </div>
   );
 }

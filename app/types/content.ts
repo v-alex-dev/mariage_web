@@ -45,15 +45,16 @@ export interface SiteContent {
   };
 
   venue: {
-    /** Nom du lieu, ex: "Château de ...". "À définir" si inconnu. */
     name: string;
-    /** Ville ou région, ex: "Belgique" */
     city: string;
-    /** Pays */
     country: string;
-    /** Adresse complète — optionnelle, remplie une fois le lieu confirmé */
     address?: string;
-    /** true si le lieu n'est pas encore confirmé */
+    /** Code postal, utile pour le JSON-LD (PostalAddress) */
+    postalCode?: string;
+    /** Rue + numéro, utile pour le JSON-LD */
+    street?: string;
+    phone?: string;
+    email?: string;
     nameUnknown: boolean;
   };
 
@@ -166,9 +167,12 @@ export interface OurStoryContent {
  * `bg` sert de fallback couleur (voir HomeGridItem, même pattern).
  */
 export interface DetailsPhoto {
-  bg: string;
-  imageSrc?: string;
+  id: string;
+  /** Data URI SVG en attendant la vraie photo, puis chemin `/images/...` */
+  src: string;
   alt: string;
+  date?: string;
+  rotation: number;
 }
 
 export interface DetailsPracticalInfo {
@@ -181,21 +185,25 @@ export interface DetailsContent {
     title: string;
     description: string;
   };
-  hero: {
-    /** Titre du hero, ex: "THE DETAILS" (garder en anglais, cf. convention labels) */
-    title: string;
-    photo: DetailsPhoto;
-  };
-  venuePhoto: DetailsPhoto;
+  heading: string;
+  /** Polaroïd principal en haut de page (photo du lieu) */
+  heroPhoto: DetailsPhoto;
+  /** Paragraphes d'introduction, dans l'ordre d'affichage */
+  intro: string[];
   practicalInfo: DetailsPracticalInfo[];
   travelStay: {
-    /** Titre de section, ex: "Travel & Stay" (garder en anglais, cf. HomeGridItem) */
+    /** Titre de section, ex: "Travel & Stay" (gardé en anglais) */
     title: string;
-    text: string;
-    photo: DetailsPhoto;
+    paragraphs: string[];
+    photos: DetailsPhoto[];
+  };
+  /** Une chaîne vide = saut de ligne (même convention que ourStory) */
+  closingLines: string[];
+  cta: {
+    label: string;
+    href: string;
   };
 }
-
 // ============================================================
 //  Contenu de la page Confirmation — app/content/confirmation.ts
 // ============================================================

@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useState, startTransition } from 'react';
 import { confirmGroup, type ConfirmGroupState } from '../action';
 import type { ConfirmationContent } from '@/app/types/content';
 
@@ -38,7 +38,7 @@ export default function ConfirmationForm({
   songs: Song[];
   content: ConfirmationContent;
 }) {
-  const [state, dispatch] = useActionState(confirmGroup, initialState);
+  const [state, dispatch, isPending] = useActionState(confirmGroup, initialState);
   const [answers, setAnswers] = useState<Map<number, GuestAnswer>>(
     () =>
       new Map(
@@ -58,12 +58,14 @@ export default function ConfirmationForm({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    dispatch({
-      token,
-      guests: group.guests.map((g) => {
-        const a = answers.get(g.id)!;
-        return { guestId: g.id, attending: a.attending, songId: a.attending ? a.songId : null };
-      }),
+    startTransition(() => {
+      dispatch({
+        token,
+        guests: group.guests.map((g) => {
+          const a = answers.get(g.id)!;
+          return { guestId: g.id, attending: a.attending, songId: a.attending ? a.songId : null };
+        }),
+      });
     });
   };
 
@@ -123,8 +125,8 @@ export default function ConfirmationForm({
         </p>
       )}
 
-      <button type="submit" className="customizer-btn customizer-btn--primary">
-        {content.step2.submitLabel}
+      <button type="submit" disabled={isPending} className="customizer-btn customizer-btn--primary">
+        {isPending ? 'Envoi…' : content.step2.submitLabel}
       </button>
     </form>
   );

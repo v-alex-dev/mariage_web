@@ -15,7 +15,7 @@ export default function OurStoryPage() {
   const { heroPhoto, paragraphs, galleryPhotos, closingLines, cta, heading } = OUR_STORY;
 
   return (
-    <main
+    <div
       className="our-story"
       style={{
         backgroundColor: 'var(--our-story-bg)',
@@ -145,6 +145,6 @@ export default function OurStoryPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

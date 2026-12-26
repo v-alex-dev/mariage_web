@@ -13,9 +13,13 @@ export default function EventJsonLd() {
       name: SITE.venue.nameUnknown ? SITE.venue.city : SITE.venue.name,
       address: {
         '@type': 'PostalAddress',
+        streetAddress: SITE.venue.street,
+        postalCode: SITE.venue.postalCode,
         addressLocality: SITE.venue.city,
         addressCountry: SITE.venue.country,
       },
+      telephone: SITE.venue.phone,
+      email: SITE.venue.email,
     },
     description: SITE.seo.description,
   };

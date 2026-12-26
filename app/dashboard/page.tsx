@@ -28,7 +28,7 @@ export default async function DashboardPage() {
   const topSongs = [...songCounts.entries()].sort((a, b) => b[1] - a[1]);
 
   return (
-    <main className="dashboard-page">
+    <div className="dashboard-page">
       <div className="dashboard-page__header">
         <h1 className="dashboard-page__title">
           Invitations — {groups.length} groupe{groups.length > 1 ? 's' : ''}
@@ -74,39 +74,54 @@ export default async function DashboardPage() {
 
       <section>
         <h2 className="dashboard-page__section-title">Groupes & invités</h2>
-        <table className="dashboard-page__table">
-          <thead>
-            <tr>
-              <th>Groupe</th>
-              <th>Invité</th>
-              <th>Présence</th>
-              <th>Chanson</th>
-              <th>Lien</th>
-            </tr>
-          </thead>
-          <tbody>
-            {groups.map((group) =>
-              group.guests.map((guest, i) => (
-                <tr key={guest.id}>
-                  {i === 0 && (
-                    <td rowSpan={group.guests.length}>{group.label ?? `Groupe #${group.id}`}</td>
-                  )}
-                  <td>{guest.fullName}</td>
-                  <td>
-                    {guest.attending === null ? 'En attente' : guest.attending ? 'Oui' : 'Non'}
-                  </td>
-                  <td>{guest.songs.map(({ song }) => song.title).join(', ') || '—'}</td>
-                  {i === 0 && (
-                    <td rowSpan={group.guests.length}>
-                      <CopyLinkButton token={group.token} />
+        <div className="dashboard-page__table-wrap">
+          <table className="dashboard-page__table">
+            <thead>
+              <tr>
+                <th>Groupe</th>
+                <th>Invité</th>
+                <th>Présence</th>
+                <th>Chanson</th>
+                <th>Lien</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map((group) =>
+                group.guests.map((guest, i) => (
+                  <tr key={guest.id} className={i === 0 ? 'dashboard-page__row--first' : undefined}>
+                    {i === 0 && (
+                      <td rowSpan={group.guests.length} className="dashboard-page__group-cell">
+                        {group.label ?? `Groupe #${group.id}`}
+                      </td>
+                    )}
+                    <td>{guest.fullName}</td>
+                    <td>
+                      <AttendanceBadge attending={guest.attending} />
                     </td>
-                  )}
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+                    <td>{guest.songs.map(({ song }) => song.title).join(', ') || '—'}</td>
+                    {i === 0 && (
+                      <td rowSpan={group.guests.length}>
+                        <CopyLinkButton token={group.token} />
+                      </td>
+                    )}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </section>
-    </main>
+    </div>
+  );
+}
+
+function AttendanceBadge({ attending }: { attending: boolean | null }) {
+  if (attending === null) {
+    return <span className="dashboard-page__badge dashboard-page__badge--pending">En attente</span>;
+  }
+  return attending ? (
+    <span className="dashboard-page__badge dashboard-page__badge--yes">Présent</span>
+  ) : (
+    <span className="dashboard-page__badge dashboard-page__badge--no">Absent</span>
   );
 }

@@ -3,7 +3,7 @@ import { HOME } from '@/app/content/home';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[var(--home-hero-bg)]">
+    <div className="min-h-screen bg-[var(--home-hero-bg)]">
       {/* ── HERO ── */}
       <section
         className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden"
@@ -172,6 +172,6 @@ export default function HomePage() {
           <div className="h-px w-12 bg-[var(--accent-primary)]" />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

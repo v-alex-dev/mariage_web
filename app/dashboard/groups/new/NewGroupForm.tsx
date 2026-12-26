@@ -1,12 +1,12 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useState, startTransition } from 'react';
 import { createGroup, type CreateGroupState } from '../actions';
 
 const initialState: CreateGroupState = { status: 'idle' };
 
 export default function NewGroupForm() {
-  const [state, dispatch] = useActionState(createGroup, initialState);
+  const [state, dispatch, isPending] = useActionState(createGroup, initialState);
   const [label, setLabel] = useState('');
   const [guestNames, setGuestNames] = useState(['']);
 
@@ -18,7 +18,9 @@ export default function NewGroupForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    dispatch({ label, guestNames });
+    startTransition(() => {
+      dispatch({ label, guestNames });
+    });
   };
 
   return (
@@ -63,8 +65,8 @@ export default function NewGroupForm() {
         </p>
       )}
 
-      <button type="submit" className="customizer-btn customizer-btn--primary">
-        Créer le groupe
+      <button type="submit" disabled={isPending} className="customizer-btn customizer-btn--primary">
+        {isPending ? 'Création…' : 'Créer le groupe'}
       </button>
     </form>
   );

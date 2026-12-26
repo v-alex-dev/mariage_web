@@ -15,7 +15,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <main
+    <div
       className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center"
       style={{ backgroundColor: 'var(--home-hero-bg)' }}
     >
@@ -47,6 +47,6 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
           Retour à l&apos;accueil
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

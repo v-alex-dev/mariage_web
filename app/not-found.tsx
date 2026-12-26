@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main
+    <div
       className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center"
       style={{ backgroundColor: 'var(--home-hero-bg)' }}
     >
@@ -41,6 +41,6 @@ export default function NotFound() {
       <Link href="/" className="details__btn">
         Retour à l&apos;accueil
       </Link>
-    </main>
+    </div>
   );
 }
