@@ -21,7 +21,7 @@ interface Group {
   guests: Guest[];
 }
 interface GuestAnswer {
-  attending: boolean;
+  attending: boolean | null;
   songId: number | null;
 }
 
@@ -44,13 +44,17 @@ export default function ConfirmationForm({
       new Map(
         group.guests.map((g) => [
           g.id,
-          { attending: g.attending ?? true, songId: g.songs[0]?.songId ?? null },
+          { attending: g.attending, songId: g.songs[0]?.songId ?? null },
         ])
       )
   );
 
   if (state.status === 'success') {
-    return <p className="font-serif italic text-lg text-center">{content.success.attending}</p>;
+    return (
+      <p className="font-serif italic text-lg text-center">
+        {state.anyAttending ? content.success.attending : content.success.declined}
+      </p>
+    );
   }
 
   const update = (guestId: number, patch: Partial<GuestAnswer>) =>
@@ -58,12 +62,17 @@ export default function ConfirmationForm({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if ([...answers.values()].some((a) => a.attending === null)) return;
     startTransition(() => {
       dispatch({
         token,
         guests: group.guests.map((g) => {
           const a = answers.get(g.id)!;
-          return { guestId: g.id, attending: a.attending, songId: a.attending ? a.songId : null };
+          return {
+            guestId: g.id,
+            attending: a.attending === true,
+            songId: a.attending ? a.songId : null,
+          };
         }),
       });
     });
@@ -83,7 +92,9 @@ export default function ConfirmationForm({
               <label className="flex items-center gap-2">
                 <input
                   type="radio"
-                  checked={a.attending}
+                  name={`attending-${guest.id}`}
+                  required
+                  checked={a.attending === true}
                   onChange={() => update(guest.id, { attending: true })}
                 />
                 {content.step1.attendingYes}
@@ -91,8 +102,9 @@ export default function ConfirmationForm({
               <label className="flex items-center gap-2">
                 <input
                   type="radio"
-                  checked={!a.attending}
-                  onChange={() => update(guest.id, { attending: false, songId: null })}
+                  name={`attending-${guest.id}`}
+                  required
+                  checked={a.attending === false}
                 />
                 {content.step1.attendingNo}
               </label>
@@ -107,6 +119,8 @@ export default function ConfirmationForm({
                   <label key={song.id} className="flex items-center gap-2">
                     <input
                       type="radio"
+                      name={`song-${guest.id}`}
+                      required
                       checked={a.songId === song.id}
                       onChange={() => update(guest.id, { songId: song.id })}
                     />
