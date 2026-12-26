@@ -51,7 +51,7 @@ export default function ConfirmationForm({
 
   if (state.status === 'success') {
     return (
-      <p className="font-serif italic text-lg text-center">
+      <p className="our-story__closing-paragraph confirmation__success">
         {state.anyAttending ? content.success.attending : content.success.declined}
       </p>
     );
@@ -79,17 +79,17 @@ export default function ConfirmationForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-xl w-full flex flex-col gap-8">
-      <h1 className="font-serif text-3xl">{content.step1.title}</h1>
+    <form onSubmit={handleSubmit} className="confirmation">
+      <h1 className="our-story__heading confirmation__title">{content.step1.title}</h1>
 
       {group.guests.map((guest) => {
         const a = answers.get(guest.id)!;
         return (
-          <fieldset key={guest.id} className="flex flex-col gap-3 border-b pb-6">
-            <legend className="font-serif text-xl">{guest.fullName}</legend>
+          <fieldset key={guest.id} className="confirmation__card">
+            <legend className="confirmation__name">{guest.fullName}</legend>
 
-            <div className="flex gap-4">
-              <label className="flex items-center gap-2">
+            <div className="confirmation__choices">
+              <label className="confirmation__option">
                 <input
                   type="radio"
                   name={`attending-${guest.id}`}
@@ -99,7 +99,7 @@ export default function ConfirmationForm({
                 />
                 {content.step1.attendingYes}
               </label>
-              <label className="flex items-center gap-2">
+              <label className="confirmation__option">
                 <input
                   type="radio"
                   name={`attending-${guest.id}`}
@@ -112,12 +112,10 @@ export default function ConfirmationForm({
             </div>
 
             {a.attending && (
-              <div className="flex flex-col gap-1 pl-2">
-                <span className="text-xs uppercase tracking-widest">
-                  {content.step2.songsLabel}
-                </span>
+              <div className="confirmation__songs">
+                <span className="confirmation__question">{content.step2.songsLabel}</span>
                 {songs.map((song) => (
-                  <label key={song.id} className="flex items-center gap-2">
+                  <label key={song.id} className="confirmation__option">
                     <input
                       type="radio"
                       name={`song-${guest.id}`}
@@ -135,12 +133,12 @@ export default function ConfirmationForm({
       })}
 
       {state.status === 'error' && (
-        <p role="alert" aria-live="polite" className="text-sm text-red-600">
+        <p role="alert" aria-live="polite" className="login-page__error">
           {state.message}
         </p>
       )}
 
-      <button type="submit" disabled={isPending} className="customizer-btn customizer-btn--primary">
+      <button type="submit" disabled={isPending} className="our-story__btn our-story__btn--primary">
         {isPending ? 'Envoi…' : content.step2.submitLabel}
       </button>
     </form>

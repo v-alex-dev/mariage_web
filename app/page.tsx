@@ -89,13 +89,13 @@ export default function HomePage() {
 
       {/* ── GRILLE DE NAVIGATION ── */}
       <section className="bg-[var(--home-grid-bg)]" aria-label="Navigation par section">
-        <div className="grid grid-cols-1 sm:grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-3">
           {HOME.grid.map(({ href, label, bg, description }) => (
             <Link
               key={href}
               href={href}
               className="group relative flex items-end overflow-hidden"
-              style={{ minHeight: 'clamp(240px, 35vw, 420px)' }}
+              style={{ minHeight: 'clamp(260px, 36vw, 520px)' }}
             >
               {/* Placeholder coloré — sera remplacé par next/image dès que imageSrc est renseigné */}
               <div
