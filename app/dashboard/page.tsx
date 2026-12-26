@@ -3,11 +3,14 @@ import Link from 'next/link';
 import { prisma } from '@/app/lib/db';
 import { logout } from './login/actions';
 import CopyLinkButton from './CopyLinkButton';
+import { requireSession } from '@/app/lib/auth';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function DashboardPage() {
+  await requireSession();
+
   const groups = await prisma.group.findMany({
     orderBy: { id: 'asc' },
     include: { guests: { include: { songs: { include: { song: true } } } } },

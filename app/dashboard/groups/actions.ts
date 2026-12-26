@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/app/lib/db';
+import { requireSession } from '@/app/lib/auth';
 
 const createGroupSchema = z.object({
   label: z.string().trim().optional(),
@@ -15,6 +16,7 @@ export async function createGroup(
   _prev: CreateGroupState,
   input: { label: string; guestNames: string[] }
 ): Promise<CreateGroupState> {
+  await requireSession();
   const parsed = createGroupSchema.safeParse({
     label: input.label || undefined,
     guestNames: input.guestNames.filter((n) => n.trim().length > 0),
