@@ -88,6 +88,17 @@ export default function DetailsPage() {
               {paragraph}
             </p>
           ))}
+          <div className="flex justify-center">
+            <a
+              href={travelStay.directions.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="details__btn"
+            >
+              {travelStay.directions.label}
+              <span className="sr-only"> {travelStay.directions.newTabHint}</span>
+            </a>
+          </div>
         </div>
       </section>
 
