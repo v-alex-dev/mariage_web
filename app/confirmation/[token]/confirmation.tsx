@@ -17,7 +17,6 @@ interface Guest {
 }
 interface Group {
   id: number;
-  label: string | null;
   guests: Guest[];
 }
 interface GuestAnswer {

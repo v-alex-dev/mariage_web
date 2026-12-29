@@ -15,7 +15,12 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
 
   const group = await prisma.group.findUnique({
     where: { token },
-    include: { guests: { include: { songs: true } } },
+    select: {
+      id: true,
+      guests: {
+        select: { id: true, fullName: true, attending: true, songs: { select: { songId: true } } },
+      },
+    },
   });
   if (!group) notFound();
 
