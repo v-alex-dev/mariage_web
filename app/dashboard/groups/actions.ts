@@ -7,8 +7,11 @@ import { requireSession } from '@/app/lib/auth';
 import { revalidatePath } from 'next/cache';
 
 const createGroupSchema = z.object({
-  label: z.string().trim().optional(),
-  guestNames: z.array(z.string().trim().min(1)).min(1, 'Ajoutez au moins un invité.'),
+  label: z.string().trim().max(100).optional(),
+  guestNames: z
+    .array(z.string().trim().min(1).max(100))
+    .min(1, 'Ajoutez au moins un invité.')
+    .max(30),
 });
 
 export type CreateGroupState = { status: 'idle' } | { status: 'error'; message: string };

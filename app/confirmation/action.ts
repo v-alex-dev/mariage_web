@@ -16,7 +16,7 @@ const guestResponseSchema = z
 
 const confirmGroupSchema = z.object({
   token: z.string().uuid(),
-  guests: z.array(guestResponseSchema).min(1),
+  guests: z.array(guestResponseSchema).min(1).max(30),
 });
 
 export type ConfirmGroupInput = z.infer<typeof confirmGroupSchema>;
