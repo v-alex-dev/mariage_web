@@ -1634,3 +1634,14 @@ img {
     flex: 1;
   }
 }
+/* ── Édition d'un groupe ── */
+.dashboard-form .customizer-btn {
+  width: auto;
+  white-space: nowrap;
+}
+.dashboard-form__guest-row {
+  flex-wrap: wrap;
+}
+.dashboard-form__guest-row input {
+  min-width: 0;
+}

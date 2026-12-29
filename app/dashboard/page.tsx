@@ -94,7 +94,9 @@ export default async function DashboardPage() {
                   <tr key={guest.id} className={i === 0 ? 'dashboard-page__row--first' : undefined}>
                     {i === 0 && (
                       <td rowSpan={group.guests.length} className="dashboard-page__group-cell">
-                        {group.label ?? `Groupe #${group.id}`}
+                        <Link href={`/dashboard/groups/${group.id}`} className="underline">
+                          {group.label ?? `Groupe #${group.id}`}
+                        </Link>
                       </td>
                     )}
                     <td>{guest.fullName}</td>
