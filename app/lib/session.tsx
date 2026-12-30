@@ -14,10 +14,11 @@ export function getSessionKey(): Uint8Array {
   return new TextEncoder().encode(secret);
 }
 
-export async function encryptSession({ user }: { user: string }) {
+export async function encryptSession({ user, sessionId }: { user: string; sessionId: string }) {
   return new SignJWT()
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(user)
+    .setJti(sessionId)
     .setIssuer(ISSUER)
     .setAudience(AUDIENCE)
     .setIssuedAt()
@@ -34,10 +35,10 @@ export async function decryptSession(token: string | undefined) {
       issuer: ISSUER,
       audience: AUDIENCE,
       subject: process.env.DASHBOARD_USER,
-      requiredClaims: ['exp', 'iat', 'sub'],
+      requiredClaims: ['exp', 'iat', 'sub', 'jti'],
       maxTokenAge: SESSION_DURATION_SECONDS,
     });
-    return { user: payload.sub as string };
+    return { user: payload.sub as string, sessionId: payload.jti as string };
   } catch {
     return null;
   }

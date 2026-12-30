@@ -45,3 +45,8 @@ model GuestSong {
 
   @@unique([guestId, songId])
 }
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+}
