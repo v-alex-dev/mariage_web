@@ -3,7 +3,7 @@
 import { timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { encryptSession } from '@/app/lib/session';
+import { encryptSession, SESSION_DURATION_SECONDS } from '@/app/lib/session';
 
 export type LoginState = { status: 'idle' } | { status: 'error'; message: string };
 
@@ -35,7 +35,7 @@ export async function login(_prevState: LoginState, formData: FormData): Promise
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
-    maxAge: 60 * 60 * 24 * 7,
+    maxAge: SESSION_DURATION_SECONDS,
   });
 
   redirect('/dashboard');

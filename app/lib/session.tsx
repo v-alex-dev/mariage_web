@@ -1,21 +1,44 @@
 import { SignJWT, jwtVerify } from 'jose';
 
-const encodedKey = new TextEncoder().encode(process.env.SESSION_SECRET);
+const ISSUER = 'mariage-web';
+const AUDIENCE = 'dashboard';
 
-export async function encryptSession(payload: { user: string }) {
-  return new SignJWT(payload)
+export const SESSION_DURATION_SECONDS = 60 * 60 * 8;
+
+export function getSessionKey(): Uint8Array {
+  const secret = process.env.SESSION_SECRET ?? '';
+  // openssl rand -base64 32 produit 44 caractères
+  if (secret.length < 43) {
+    throw new Error('SESSION_SECRET absent ou trop court (openssl rand -base64 32).');
+  }
+  return new TextEncoder().encode(secret);
+}
+
+export async function encryptSession({ user }: { user: string }) {
+  return new SignJWT()
     .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(user)
+    .setIssuer(ISSUER)
+    .setAudience(AUDIENCE)
     .setIssuedAt()
-    .setExpirationTime('7d')
-    .sign(encodedKey);
+    .setExpirationTime(`${SESSION_DURATION_SECONDS}s`)
+    .sign(getSessionKey());
 }
 
 export async function decryptSession(token: string | undefined) {
   if (!token) return null;
+  const key = getSessionKey();
   try {
-    const { payload } = await jwtVerify(token, encodedKey, { algorithms: ['HS256'] });
-    return payload as { user: string };
+    const { payload } = await jwtVerify(token, key, {
+      algorithms: ['HS256'],
+      issuer: ISSUER,
+      audience: AUDIENCE,
+      subject: process.env.DASHBOARD_USER,
+      requiredClaims: ['exp', 'iat', 'sub'],
+      maxTokenAge: SESSION_DURATION_SECONDS,
+    });
+    return { user: payload.sub as string };
   } catch {
-    return null; // signature invalide, expirée, ou absente
+    return null;
   }
 }
